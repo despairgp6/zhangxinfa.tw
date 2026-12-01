@@ -106,7 +106,7 @@
       body{font-size:16px;line-height:1.72;overflow-x:hidden}
       .wrap{width:calc(100% - 28px);max-width:600px}
       .topbar{font-size:12px;padding:8px 12px;letter-spacing:.04em}
-      .hero-image{max-height:none;height:auto;aspect-ratio:2.2/1;object-fit:cover}
+      .hero-image{width:100%;max-height:none;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
       .hero-shade{height:42px;margin-top:-42px}
       .nav{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px 0 16px}
       .brand{justify-content:center;gap:9px;letter-spacing:.05em}
@@ -241,7 +241,7 @@
     @media(max-width:760px){
       body{padding-bottom:calc(64px + env(safe-area-inset-bottom));line-height:1.7}
       .topbar{font-size:11px;padding:8px 10px}
-      .hero-image{aspect-ratio:2.15/1;max-height:none;object-position:center}
+      .hero-image{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;object-position:center}
       .nav{padding:12px 0 15px}
       .navlinks a{min-height:44px}
       .intro{padding:26px 0 34px}
@@ -493,7 +493,7 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
 <div class="wrap">
 <div class="section-head">
 <span class="eyebrow">SPECIAL OFFER</span>
-<h2>超值加量裝</h2>
+<h2>商品資訊</h2>
 <p>商品與優惠資訊請以下單頁面為準</p>
 </div>
 <div class="offer-card promo-card">
