@@ -380,6 +380,20 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
 @media(prefers-reduced-motion:reduce){.info-explainer-dialog{animation:none}}
 </style>
 
+
+<style id="mobile-navigation-modal-fix">
+/* Mobile: use one compact fixed nav only; avoid duplicated tall nav links */
+@media (max-width:760px){
+  header .navlinks{display:none!important;}
+  .mobile-dock{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));}
+  .mobile-dock a{font-size:12px!important;min-height:42px;padding:6px 2px!important;white-space:nowrap;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
+  .order-warning-overlay{align-items:flex-start!important;justify-content:center!important;padding:calc(12px + env(safe-area-inset-top)) 10px 12px!important;}
+  .order-warning-dialog{margin:0 auto!important;width:100%!important;max-width:620px!important;max-height:calc(88svh - env(safe-area-inset-top))!important;max-height:calc(88vh - env(safe-area-inset-top))!important;border-radius:16px!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+}
+@media(max-width:390px){
+  .mobile-dock a{font-size:11px!important;}
+}
+</style>
 </head>
 <body>
 <div class="topbar">張新發大陸檳榔｜批發零售</div>
@@ -510,7 +524,7 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
 <div class="warning">
 <strong>健康警語：</strong>檳榔子為第一類致癌物；嚼食檳榔有害健康。本站不提供網路販售或促銷資訊。
   </div>
-<nav class="mobile-dock" aria-label="手機快速導覽"><a href="#brand-story">品牌沿革／健康資訊</a><a href="#about">商品資訊</a><a href="#offer">商品頁面</a><a href="#contact">聯絡我們</a></nav>
+<nav class="mobile-dock" aria-label="手機快速導覽"><a href="#brand-story">品牌沿革</a><a href="#about">商品特色</a><a href="#offer">商品資訊</a><a href="#contact">聯絡</a></nav>
 <footer>© 百年張新發｜本網站提供品牌與商品資訊，實際價格、庫存及優惠以賣貨便頁面為準。</footer>
 <!-- 商品資訊與健康提醒說明視窗 -->
 <div class="info-explainer-overlay" id="info-explainer-overlay" role="dialog" aria-modal="true" aria-labelledby="info-explainer-title" tabindex="-1">
