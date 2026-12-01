@@ -570,7 +570,7 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
  const openBtn=document.getElementById('open-info-explainer');
  const closeBtn=document.getElementById('close-info-explainer');
  if(!overlay||!openBtn||!closeBtn)return;
- function open(){overlay.classList.add('is-open');document.body.style.overflow='hidden';closeBtn.focus();}
+ function open(){overlay.classList.add('is-open');overlay.scrollTop=0;const dialog=overlay.querySelector('.order-warning-dialog');if(dialog)dialog.scrollTop=0;document.body.style.overflow='hidden';closeBtn.focus();}
  function close(){overlay.classList.remove('is-open');document.body.style.overflow='';openBtn.focus();}
  openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -597,7 +597,7 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
  const overlay=document.getElementById('order-warning-overlay');
  const openBtn=document.getElementById('open-order-warning');
  const closeBtn=document.getElementById('cancel-order-warning');
- function open(){overlay.classList.add('is-open');document.body.style.overflow='hidden';closeBtn.focus();}
+ function open(){overlay.classList.add('is-open');overlay.scrollTop=0;const dialog=overlay.querySelector('.order-warning-dialog');if(dialog)dialog.scrollTop=0;document.body.style.overflow='hidden';closeBtn.focus();}
  function close(){overlay.classList.remove('is-open');document.body.style.overflow='';openBtn.focus();}
  const ageCheck=document.getElementById('consent-age');
  const healthCheck=document.getElementById('consent-health');
@@ -612,9 +612,10 @@ h1{text-shadow:0 10px 40px rgba(226,184,98,.12);animation:heroRise .8s both}
 </script>
 
 <style id="mobile-modal-top-position-final">
+/* In-app browsers may report zero safe-area inset. Pin overlay to viewport and top-align dialog explicitly. */
 @media (max-width:760px){
-  .order-warning-overlay{align-items:flex-start!important;justify-content:center!important;padding-top:calc(8px + env(safe-area-inset-top))!important;padding-left:10px!important;padding-right:10px!important;padding-bottom:10px!important;}
-  .order-warning-dialog{margin:0 auto!important;transform:none!important;width:100%!important;max-width:620px!important;max-height:calc(90svh - env(safe-area-inset-top) - 10px)!important;max-height:calc(90vh - env(safe-area-inset-top) - 10px)!important;border-radius:16px!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;}
+  #order-warning-overlay.is-open{position:fixed!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;overflow-y:auto!important;padding:12px 10px max(12px,env(safe-area-inset-bottom))!important;z-index:2147483000!important;}
+  #order-warning-overlay.is-open .order-warning-dialog{position:relative!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;margin:0 auto!important;width:100%!important;max-width:620px!important;max-height:calc(100vh - 24px - env(safe-area-inset-top))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top))!important;box-sizing:border-box!important;border-radius:16px!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;}
   .mobile-dock{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
   .mobile-dock a{white-space:nowrap!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;}
 }
